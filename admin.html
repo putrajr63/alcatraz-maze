@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Alcatraz Maze Admin</title>
+    <link rel="stylesheet" href="styles.css?v=12">
+  </head>
+  <body>
+    <main id="admin-login" class="admin-login-shell">
+      <section class="panel active login-panel" aria-labelledby="login-title">
+        <p class="step-pill">Protected</p>
+        <h1 id="login-title">Admin Access</h1>
+        <p class="admin-note">Enter the admin password to open settings and the answer station.</p>
+        <form id="admin-login-form" class="register-grid">
+          <label>
+            Password
+            <input id="admin-password" type="password" autocomplete="current-password" required>
+          </label>
+          <button class="primary-button" type="submit">Unlock Admin Page</button>
+          <p id="admin-login-error" class="error" role="alert"></p>
+        </form>
+        <a class="secondary-button login-back" href="index.html">Back to Student Page</a>
+      </section>
+    </main>
+
+    <main id="admin-content" class="bank-shell" hidden>
+      <header class="bank-header">
+        <div>
+          <p class="step-pill">Protected</p>
+          <h1>Settings and Answer Station</h1>
+        </div>
+        <nav class="header-actions" aria-label="Admin actions">
+          <a class="secondary-button" href="index.html">Student Question Bank</a>
+          <button id="settings-toggle" class="secondary-button" type="button">Question Settings</button>
+        </nav>
+      </header>
+
+      <section class="game-layout admin-station" aria-label="Answer station and leaderboard">
+        <div class="question-panel">
+          <div class="game-topbar">
+            <div>
+              <p class="eyebrow">Admin desk</p>
+              <h2><span class="mini-icon flag-icon" aria-hidden="true"></span>Answer Station</h2>
+            </div>
+            <button id="sound-toggle" class="secondary-button sound-toggle" type="button" aria-pressed="false">Sound Off</button>
+          </div>
+
+          <div class="question-card">
+            <div>
+              <p class="field-title">Group answering</p>
+              <div id="group-buttons" class="group-button-grid"></div>
+            </div>
+            <label class="number-entry">
+              Question number
+              <input id="question-number" type="number" min="1" step="1" inputmode="numeric" value="1">
+            </label>
+            <div id="choices" class="choices"></div>
+            <button id="submit-answer" class="primary-button submit-answer" type="button">Submit Answer</button>
+            <p id="answer-feedback" class="feedback" role="status"></p>
+          </div>
+        </div>
+
+        <aside class="leaderboard-panel bank-leaderboard" aria-labelledby="bank-leaderboard-title">
+          <div class="panel-heading compact">
+            <p class="step-pill">Live</p>
+            <h2 id="bank-leaderboard-title"><span class="mini-icon trophy-icon" aria-hidden="true"></span>Leaderboard</h2>
+          </div>
+          <ol id="bank-leaderboard" class="leaderboard"></ol>
+        </aside>
+      </section>
+
+      <section class="bank-layout admin-bank-preview" aria-label="Question bank preview">
+        <div id="question-grid" class="question-grid simple-bank"></div>
+      </section>
+      <p class="music-credit">Music: <strong>Caribbean</strong> by Zambolino. Source: <a href="https://freetouse.com/music">Free To Use Music</a>.</p>
+    </main>
+
+    <div id="settings-panel" class="settings-drawer" hidden>
+      <section class="panel active settings-panel" aria-labelledby="settings-title">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">Protected</p>
+            <h2 id="settings-title">Question Settings</h2>
+          </div>
+          <button id="close-settings" class="secondary-button" type="button">Close</button>
+        </div>
+        <p class="admin-note">Edit questions as JSON. Each question needs number, text, options A-E, and answer.</p>
+        <textarea id="question-json" class="json-editor" spellcheck="false"></textarea>
+        <div class="settings-tools" aria-label="Session tools">
+          <div class="tool-card">
+            <span class="mini-icon reset-icon" aria-hidden="true"></span>
+            <div>
+              <strong>Reset Scores</strong>
+              <small>Keep groups and questions, clear answers and points.</small>
+            </div>
+            <button id="reset-scores" class="danger-button" type="button">Reset</button>
+          </div>
+          <div class="tool-card danger-tool">
+            <span class="mini-icon reset-icon" aria-hidden="true"></span>
+            <div>
+              <strong>Reset Everything</strong>
+              <small>Return to sample questions and clear all groups.</small>
+            </div>
+            <button id="reset-all" class="danger-button" type="button">Reset All</button>
+          </div>
+        </div>
+        <div class="admin-actions">
+          <button id="save-questions" class="primary-button" type="button">Save Questions</button>
+        </div>
+        <p id="admin-status" class="feedback"></p>
+      </section>
+    </div>
+
+    <div id="result-modal" class="modal-backdrop" hidden>
+      <div class="result-card" role="dialog" aria-modal="true" aria-labelledby="result-title">
+        <p id="result-kicker" class="step-pill">Result</p>
+        <h2 id="result-title">Correct!</h2>
+        <p id="result-message"></p>
+        <button id="close-result" class="primary-button" type="button">OK</button>
+      </div>
+    </div>
+
+    <script src="shared.js?v=12"></script>
+    <script src="admin.js?v=12"></script>
+  </body>
+</html>

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Alcatraz Maze</title>
+    <link rel="stylesheet" href="styles.css?v=12">
+  </head>
+  <body class="landing-screen">
+    <main class="app-shell">
+      <section id="setup-view" class="landing-stack active" aria-labelledby="setup-title">
+        <div class="title-card">
+          <div class="title-icon compass-icon" aria-hidden="true"></div>
+          <div>
+            <p class="step-pill">Start</p>
+            <h1 id="setup-title">Alcatraz Maze</h1>
+            <p>Check in the groups, then use the question bank during the activity.</p>
+          </div>
+        </div>
+
+        <div class="panel checkin-card active">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Group desk</p>
+              <h2>Group Check-In</h2>
+            </div>
+            <a class="secondary-button" href="admin.html">Settings and Answer Station</a>
+          </div>
+
+          <div id="saved-session" class="saved-progress" hidden>
+            <div>
+              <strong id="saved-session-title">Current session found</strong>
+              <small id="saved-session-detail"></small>
+            </div>
+            <button id="continue-session" class="secondary-button" type="button">View Question Bank</button>
+          </div>
+
+          <form id="setup-form" class="register-grid">
+            <label>
+              Group name
+              <input id="group-name" name="groupName" type="text" autocomplete="off" placeholder="Example: The Breakout Crew" required>
+            </label>
+            <label>
+              Group members
+              <textarea id="group-members" name="groupMembers" rows="5" placeholder="One member per line or separated by commas" required></textarea>
+            </label>
+            <button class="primary-button" type="submit">Enter Question Bank</button>
+            <p id="setup-error" class="error" role="alert"></p>
+          </form>
+        </div>
+      </section>
+
+      <section id="bank-view" class="bank-view" hidden>
+        <header class="bank-header">
+          <div>
+            <p class="step-pill">Question Bank</p>
+            <h1>Alcatraz Maze</h1>
+          </div>
+          <nav class="header-actions" aria-label="Question bank actions">
+            <button id="home-button" class="secondary-button" type="button">Check-In</button>
+            <a class="secondary-button" href="admin.html">Settings and Answer Station</a>
+          </nav>
+        </header>
+
+        <section class="bank-layout" aria-label="Question bank and leaderboard">
+          <div id="question-grid" class="question-grid simple-bank"></div>
+
+          <aside class="leaderboard-panel bank-leaderboard" aria-labelledby="leaderboard-title">
+            <div class="panel-heading compact">
+              <p class="step-pill">Live</p>
+              <h2 id="leaderboard-title"><span class="mini-icon trophy-icon" aria-hidden="true"></span>Leaderboard</h2>
+            </div>
+            <ol id="leaderboard" class="leaderboard"></ol>
+          </aside>
+        </section>
+      </section>
+      <p class="music-credit">Music: <strong>Caribbean</strong> by Zambolino. Source: <a href="https://freetouse.com/music">Free To Use Music</a>.</p>
+    </main>
+
+    <script src="shared.js?v=12"></script>
+    <script src="app.js?v=12"></script>
+  </body>
+</html>
